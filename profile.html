@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Profile</title>
+<style>
+body{margin:0;font-family:Arial;color:#fff;background:radial-gradient(ellipse at bottom,#1b2735 0%,#090a0f 100%);overflow:hidden;}
+.container{position:relative;z-index:1;max-width:700px;margin:80px auto;padding:40px;background:rgba(0,0,0,0.6);border-radius:15px;text-align:center;}
+h1{color:#ffcc00;text-shadow:2px 2px 5px #000;margin-bottom:30px;}
+p{font-size:18px;line-height:1.5;}
+.planet-button{display:inline-block;margin-top:20px;width:120px;height:120px;background:url('{{ url_for('static', filename='images/home_planet.png') }}') center/cover;border-radius:50%;line-height:120px;color:#fff;font-weight:bold;text-decoration:none;border:2px solid #fff;transition:transform 0.3s ease,box-shadow 0.3s ease;}
+.planet-button:hover{transform:scale(1.1);box-shadow:0 0 20px rgba(255,255,255,0.8);}
+.star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 2s infinite alternate;}
+@keyframes twinkle{from{opacity:0.1}to{opacity:1}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="container">
+<h1>KENT AJ AMORA RINS</h1>
+<p><strong>Section:</strong> 2</p>
+<p><strong>Course:</strong> Bachelor of Science in Computer Engineering</p>
+<p><strong>Subject:</strong> Data Structures and Algorithms</p>
+<p><strong>Motto:</strong> "Only those who have suffered long can see the light within the shadows"</p>
+<a href="/" class="planet-button">Home</a>
+</div>
+<script>
+const starsContainer=document.getElementById('stars');
+for(let i=0;i<150;i++){
+    const star=document.createElement('div');
+    star.className='star';
+    star.style.top=Math.random()*window.innerHeight+'px';
+    star.style.left=Math.random()*window.innerWidth+'px';
+    const size=Math.random()*2+1;
+    star.style.width=size+'px';
+    star.style.height=size+'px';
+    star.style.animationDuration=(Math.random()*3+2)+'s';
+    starsContainer.appendChild(star);
+}
+</script>
+</body>
+</html>
+
